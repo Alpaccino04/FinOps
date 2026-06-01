@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cost-analyzer-config
+data:
+  AZURE_SUBSCRIPTION_ID: "c6baec83-0034-4d32-9daf-b5a9a51bc469"
+  AZURE_STORAGE_ACCOUNT_URL: "https://code124.blob.core.windows.net"
+  AZURE_STORAGE_CONTAINER: "cost-analysis"

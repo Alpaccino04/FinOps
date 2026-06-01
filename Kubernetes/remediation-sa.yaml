@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ServiceAccount
+
+metadata:
+  name: remediation-sa
+  namespace: default
+
+  annotations:
+    azure.workload.identity/client-id: 6abb64e1-b4aa-4ae9-ad1a-6a9dc1ba2afd

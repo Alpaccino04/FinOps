@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: collector-job
+
+spec:
+  schedule: "0 * * * *"
+
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            azure.workload.identity/use: "true"   # 👈 REQUIRED FIX
+
+        spec:
+          serviceAccountName: collector-sa
+
+          containers:
+          - name: collector
+            image: alpaccino138/azure-collector:v6
+            imagePullPolicy: Always
+
+            envFrom:
+            - configMapRef:
+                name: cost-analyzer-config
+
+          restartPolicy: OnFailure

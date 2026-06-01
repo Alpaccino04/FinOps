@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: collector-sa
+  namespace: default
+  annotations:
+    azure.workload.identity/client-id: ae29e940-9fdd-4045-8261-d416fc562379 

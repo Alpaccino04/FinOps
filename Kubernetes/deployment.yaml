@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: cost-dashboard
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: dashboard
+
+  template:
+    metadata:
+      labels:
+        app: dashboard
+        azure.workload.identity/use: "true"   # ✅ enable workload identity injection
+
+    spec:
+      serviceAccountName: dashboard-sa        # ✅ dashboard managed identity service account
+
+      containers:
+      - name: dashboard
+
+        image: alpaccino138/azure-dashboard:v1
+
+        imagePullPolicy: Always
+
+        command:
+        - streamlit
+        - run
+        - dashboard.py
+        - --server.port=8501
+        - --server.address=0.0.0.0
+
+        ports:
+        - containerPort: 8501
+
+        envFrom:
+        - configMapRef:
+            name: cost-analyzer-config

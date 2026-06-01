@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: remediation-job
+
+spec:
+  schedule: "20 * * * *"   # runs every hour at minute 15
+
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            azure.workload.identity/use: "true"   # ✅ enable workload identity injection
+
+        spec:
+          serviceAccountName: remediation-sa       # ✅ same service account as collector/analyzer
+
+          containers:
+          - name: remediation
+
+            image: alpaccino138/azure-remediation:v1
+            imagePullPolicy: Always
+
+            envFrom:
+            - configMapRef:
+                name: cost-analyzer-config
+
+          restartPolicy: OnFailure    

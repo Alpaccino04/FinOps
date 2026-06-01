@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ServiceAccount
+
+metadata:
+  name: dashboard-sa
+  namespace: default
+
+  annotations:
+    azure.workload.identity/client-id: ed257f83-e974-4613-a17c-1c0da848916e

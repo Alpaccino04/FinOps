@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: analyzer-job
+
+spec:
+  schedule: "10 * * * *"  # every hour
+
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            azure.workload.identity/use: "true"   # ✅ REQUIRED
+
+        spec:
+          serviceAccountName: collector-sa        # ✅ same identity (for now)
+
+          containers:
+          - name: analyzer
+            image: alpaccino138/azure-analyzer:v1  # ⚠️ ideally separate image
+            imagePullPolicy: Always
+
+            envFrom:
+            - configMapRef:
+                name: cost-analyzer-config
+
+          restartPolicy: OnFailure

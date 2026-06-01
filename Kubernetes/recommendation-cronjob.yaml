@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: recommendation-job
+
+spec:
+  schedule: "15 * * * *"   # runs every hour at minute 15
+
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            azure.workload.identity/use: "true"   # ✅ enable workload identity injection
+
+        spec:
+          serviceAccountName: collector-sa       # ✅ same service account as collector/analyzer
+
+          containers:
+          - name: recommendation
+
+            image: alpaccino138/azure-recommendation:v1
+            imagePullPolicy: Always
+
+            envFrom:
+            - configMapRef:
+                name: cost-analyzer-config
+
+          restartPolicy: OnFailure
